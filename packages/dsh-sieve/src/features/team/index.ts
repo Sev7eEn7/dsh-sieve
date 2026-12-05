@@ -100,6 +100,10 @@ function workspacePath(cwd: string | undefined, raw: string): string | undefined
 export function registerTeam(ctx: Context, host: Sieve, runtime: SessionRuntime): void {
   const config = host.config.team
   const teams = ctx.agentTeams
+  if (typeof teams?.tryMembership !== 'function') {
+    ctx.logger.info('sieve: team supervisor skipped: agentTeams service has no tryMembership (DSH 0.2.2+ client API)')
+    return
+  }
   registerTurnFacts(ctx, TEAM_STEPS_KEY)
 
   const lifetime = new AbortController()
